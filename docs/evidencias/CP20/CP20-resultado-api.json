@@ -1,0 +1,62 @@
+{
+ "id": "CP20",
+ "nombre": "Panel del negocio (HU04): totales correctos, coherentes con el portal del cliente y aislados por tienda",
+ "ejecutado": "28/11/2026, 12:20:37 a. m.",
+ "pasos": [
+  {
+   "verificacion": "GET /api/panel responde",
+   "esperado": "HTTP 200",
+   "obtenido": "HTTP 200",
+   "ok": true
+  },
+  {
+   "verificacion": "Total por cobrar = suma de lo que debe cada cliente",
+   "esperado": "S/ 5353.43",
+   "obtenido": "S/ 5353.43",
+   "ok": true
+  },
+  {
+   "verificacion": "Clientes en mora = clientes marcados en mora en la lista",
+   "esperado": "401",
+   "obtenido": "401",
+   "ok": true
+  },
+  {
+   "verificacion": "Monto en mora = suma de lo que deben los clientes en mora",
+   "esperado": "S/ 5301.09",
+   "obtenido": "S/ 5301.09",
+   "ok": true
+  },
+  {
+   "verificacion": "La lista incluye a todos los clientes de la tienda",
+   "esperado": "403",
+   "obtenido": "403",
+   "ok": true
+  },
+  {
+   "verificacion": "Lo que el panel cobra a Rosa = lo que Rosa ve en «Mi libreta»",
+   "esperado": "S/ 445.09",
+   "obtenido": "S/ 445.09 (62 días de mora)",
+   "ok": true
+  },
+  {
+   "verificacion": "El orden pone primero a los clientes en mora",
+   "esperado": "primer cliente en mora",
+   "obtenido": "primer cliente en mora (Rosa Quispe Mamani)",
+   "ok": true
+  },
+  {
+   "verificacion": "Aislamiento: el panel de Panadería La Espiga no muestra clientes de Bodega Don Lucho",
+   "esperado": "0 clientes de otra tienda",
+   "obtenido": "0 clientes de otra tienda (La Espiga ve 1: Jorge Huamán Torres)",
+   "ok": true
+  },
+  {
+   "verificacion": "Un cliente no puede abrir el panel del negocio",
+   "esperado": "HTTP 403",
+   "obtenido": "HTTP 403",
+   "ok": true
+  }
+ ],
+ "resultado": "APROBADO"
+}

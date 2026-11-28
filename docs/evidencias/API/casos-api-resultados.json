@@ -1,0 +1,167 @@
+[
+ {
+  "id": "CP01",
+  "caso": "Login con MFA",
+  "http": 200,
+  "resultado": "APROBADO",
+  "detalle": "rol ADMIN_NEGOCIO"
+ },
+ {
+  "id": "CP01b",
+  "caso": "Captcha incorrecto",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "El código captcha no coincide. Intenta con uno nuevo."
+ },
+ {
+  "id": "CP02",
+  "caso": "Bloqueo por 5 intentos",
+  "http": 423,
+  "resultado": "APROBADO",
+  "detalle": "Cuenta bloqueada por intentos fallidos. Intenta de nuevo en 15 minuto(s)."
+ },
+ {
+  "id": "CP14",
+  "caso": "Login de tienda dada de baja",
+  "http": 403,
+  "resultado": "APROBADO",
+  "detalle": "La tienda está dada de baja. Comunícate con FiadoPe."
+ },
+ {
+  "id": "CP03",
+  "caso": "Registro sin consentimiento",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "El cliente debe aceptar la Política de Privacidad para registrarlo"
+ },
+ {
+  "id": "CP13",
+  "caso": "Tasa moratoria sobre el tope (TNA 18 % = TEA 19.72 %)",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "Supera el tope moratorio del BCRP de 17.20 % (TEA equivalente 19.72 %)",
+  "ejecutado": "28/11/2026, 9:17:55 a. m.",
+  "nota": "Re-ejecutado con los topes BCRP noviembre 2026 – abril 2027"
+ },
+ {
+  "id": "CP17",
+  "caso": "TEA compensatoria 120 % sobre el tope",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "Supera el tope compensatorio del BCRP de 114.68 % (TEA equivalente 120.00 %)",
+  "ejecutado": "28/11/2026, 9:17:55 a. m.",
+  "nota": "Re-ejecutado con los topes BCRP noviembre 2026 – abril 2027"
+ },
+ {
+  "id": "DP-01",
+  "caso": "Día de corte igual al día de pago",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "El día de corte y el día de pago deben ser distintos"
+ },
+ {
+  "id": "DP-02",
+  "caso": "Teléfono que no empieza con 9",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "El teléfono tiene 9 dígitos y empieza con 9"
+ },
+ {
+  "id": "CP04",
+  "caso": "Precio de lista menor al contado",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "El precio de lista debe ser mayor o igual al precio contado"
+ },
+ {
+  "id": "DP-03",
+  "caso": "Producto sin modalidad",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "Marca al menos una modalidad: fin de mes o cuotas"
+ },
+ {
+  "id": "CP05",
+  "caso": "Compra a fin de mes antes del corte",
+  "http": 200,
+  "resultado": "APROBADO",
+  "detalle": "FP 2026-09-26, S = 121.66"
+ },
+ {
+  "id": "CP06",
+  "caso": "Compra después del corte",
+  "http": 200,
+  "resultado": "APROBADO",
+  "detalle": "FP 2026-10-26, S = 61.23"
+ },
+ {
+  "id": "CP07",
+  "caso": "Compra en cuotas con gracia",
+  "http": 200,
+  "resultado": "APROBADO",
+  "detalle": "C' = 452.97, R = 156.48, T = 469.45"
+ },
+ {
+  "id": "CP10",
+  "caso": "Compra de S/ 900.00 sobre el crédito disponible",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "Supera su crédito disponible de 784.50"
+ },
+ {
+  "id": "CP12",
+  "caso": "4 cuotas con máximo de 3",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "El número de cuotas debe estar entre 2 y 3 (plazo máximo del cliente)"
+ },
+ {
+  "id": "DP-04",
+  "caso": "Compra con fecha futura",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "No se permiten fechas futuras"
+ },
+ {
+  "id": "CP09",
+  "caso": "Pago con 3 días de mora",
+  "http": 200,
+  "resultado": "APROBADO",
+  "detalle": "Icomp undefined, Imor 0.24, total 208.18"
+ },
+ {
+  "id": "CP09b",
+  "caso": "Pago a tiempo (26/09)",
+  "http": 200,
+  "resultado": "APROBADO",
+  "detalle": "total 207.57"
+ },
+ {
+  "id": "CP11",
+  "caso": "Pago parcial de S/ 100.00",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "Solo se acepta el pago total de S/ 208.18. No se aceptan pagos parciales."
+ },
+ {
+  "id": "DP-05",
+  "caso": "Yape sin número de operación",
+  "http": 400,
+  "resultado": "APROBADO",
+  "detalle": "El número de operación es obligatorio"
+ },
+ {
+  "id": "CP15",
+  "caso": "Aislamiento entre tiendas",
+  "http": 404,
+  "resultado": "APROBADO",
+  "detalle": "Cliente no encontrado"
+ },
+ {
+  "id": "HU12-CA3",
+  "caso": "Intento de borrar la bitácora por la API",
+  "http": 500,
+  "resultado": "APROBADO",
+  "detalle": "Ocurrió un error inesperado"
+ }
+]

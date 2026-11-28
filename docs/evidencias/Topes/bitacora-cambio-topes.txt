@@ -1,0 +1,11 @@
+﻿         clave          |   valor   |     actualizado     
+------------------------+-----------+---------------------
+ tope_tea_compensatoria | 1.1468000 | 28/11/2026 09:17:50
+ tope_tea_moratoria     | 0.1720200 | 28/11/2026 09:17:50
+(2 rows)
+
+     fecha_hora      | usuario_login |    accion    |                        valor_antes                         |                     valor_despues                     | ip  
+---------------------+---------------+--------------+------------------------------------------------------------+-------------------------------------------------------+-----
+ 28/11/2026 09:17:50 | 70000000      | CAMBIO_TOPES | {"teaMoratoria": 0.1712000, "teaCompensatoria": 1.1413000} | {"teaMoratoria": 0.17202, "teaCompensatoria": 1.1468} | ::1
+(1 row)
+
