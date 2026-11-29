@@ -1,26 +1,18 @@
-databases:
-  - name: fiadope-db
-    databaseName: fiadope
-    plan: free
-
 services:
   - type: web
     name: fiadope-api
     runtime: docker
+    region: oregon
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /actuator/health
     envVars:
       - key: DB_URL
-        sync: false
+        value: jdbc:postgresql://dpg-dc667o95efls73al8ie0-a:5432/fiadope
       - key: DB_USER
-        fromDatabase:
-          name: fiadope-db
-          property: user
+        value: fiadope_user
       - key: DB_PASSWORD
-        fromDatabase:
-          name: fiadope-db
-          property: password
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: MFA_DEV_ECHO

@@ -12,9 +12,9 @@ Swagger: `http://localhost:8080/swagger-ui.html`
 
 ## Render
 
-1. New -> Blueprint, elegir este repo y la rama `backend` (usa `render.yaml`).
+1. New -> Web Service (Docker) o Blueprint, rama `backend`, region Oregon.
 2. Completar las variables marcadas sin valor:
-   - `DB_URL`: `jdbc:postgresql://<host interno de fiadope-db>:5432/fiadope` (Render da la URL como `postgresql://...`, hay que pasarla a formato JDBC)
+   - `DB_PASSWORD`: la clave de fiadope-db (no se sube al repo)
    - `CORS_ORIGINS`: URL del frontend
    - `MAIL_*`: SMTP (opcional, sin SMTP el codigo MFA solo sale en el log)
 3. Health check: `/actuator/health`.
