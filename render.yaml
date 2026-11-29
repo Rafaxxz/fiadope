@@ -1,0 +1,39 @@
+databases:
+  - name: fiadope-db
+    databaseName: fiadope
+    plan: free
+
+services:
+  - type: web
+    name: fiadope-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        fromDatabase:
+          name: fiadope-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: fiadope-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MFA_DEV_ECHO
+        value: "false"
+      - key: SEED_ENABLED
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
