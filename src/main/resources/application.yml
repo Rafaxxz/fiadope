@@ -37,6 +37,9 @@ spring:
     properties:
       mail.smtp.auth: true
       mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
 
 app:
   zona-horaria: America/Lima
@@ -55,6 +58,7 @@ app:
     mostrar-codigo: ${MFA_DEV_ECHO:true}
   mail:
     remitente: ${MAIL_FROM:no-reply@fiadope.pe}
+    brevo-api-key: ${BREVO_API_KEY:}
   cors:
     origenes: ${CORS_ORIGINS:http://localhost:4200}
   uploads:
